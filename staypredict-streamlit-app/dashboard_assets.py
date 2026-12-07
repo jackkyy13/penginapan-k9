@@ -541,10 +541,10 @@ body{font-family:'Poppins','Segoe UI',system-ui,-apple-system,sans-serif}
 <div class="card"><div class="card-title">Resep Clustering</div>
 <div class="card-sub">Empat langkah sebelum menamai segmen</div><div class="card-pad">
 <div class="journey">
-<div class="jstep"><div class="jnum">1</div><div><b>4 Peubah Klaster</b><br>price, facility_count, star, rating. review_count sengaja dikeluarkan: NA-nya 27,15% dan setelah imputasi median distribusinya menumpuk di satu titik.</div></div>
-<div class="jstep"><div class="jnum">2</div><div><b>Pra-pemrosesan</b><br>log1p pada harga (mencereng), imputasi median untuk nilai kosong, lalu StandardScaler seragam di semua fitur biar kontribusinya adil.</div></div>
-<div class="jstep"><div class="jnum">3</div><div><b>K Means, seed 123</b><br>n_init = 20, diuji pada K = 2–12 di 4 skenario scaling. Hasilnya selalu sama karena seed dikunci.</div></div>
-<div class="jstep"><div class="jnum">4</div><div><b>Penentuan Nama</b><br>Profil median tiap klaster dibaca, lalu tiap klaster diberi nama sesuai karakternya. Nama inilah yang dipakai di seluruh dashboard &amp; notebook!</div></div>
+<div class="jstep"><div class="jnum">1</div><div><b>Penentuan Peubah Clustering</b><br>Empat peubah digunakan dalam pembentukan cluster, yaitu price, facility_count, star, dan rating. Peubah review_count tidak disertakan karena memiliki 27,15% nilai hilang (NA). Selain itu, imputasi median berpotensi menyebabkan penumpukan nilai pada satu titik sehingga dapat memengaruhi distribusi data.</div></div>
+<div class="jstep"><div class="jnum">2</div><div><b>Pra-pemrosesan Data</b><br>Transformasi logaritma diterapkan pada variabel harga (price) yang memiliki distribusi menceng ke kanan. Selanjutnya, StandardScaler digunakan pada setiap fitur agar skala antarvariabel lebih sebanding dan kontribusinya dalam perhitungan jarak lebih proporsional.</div></div>
+<div class="jstep"><div class="jnum">3</div><div><b>Penerapan Algoritma K-Means</b><br>Algoritma K-Means diterapkan dengan inisialisasi k-means++, n_init = 20, dan random_state = 123. Jumlah cluster diuji pada rentang K = 2–12 untuk empat skenario pra-pemrosesan. Penggunaan seed bertujuan menjaga keterulangan hasil clustering pada konfigurasi yang sama.</div></div>
+<div class="jstep"><div class="jnum">4</div><div><b>Interpretasi dan Penamaan Cluster</b><br>Setiap cluster diinterpretasikan berdasarkan karakteristik nilai median dari peubah-peubah penyusunnya. Selanjutnya, nama cluster ditentukan berdasarkan karakteristik dominan agar setiap segmen mudah dipahami dan digunakan dalam dashboard.</div></div>
 </div></div></div>
 <div class="card"><div class="card-title">Memilih Jumlah Klaster (K)</div>
 <div class="card-sub">Metode siku + silhouette untuk K = 2–12 (Skenario A: log1p + StandardScaler)</div>
